@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi guía de estudio</title>
+  <meta name="description" content="Descripción breve de los objetivos de la guía.">
+  <meta name="quiztats:icon" content="book-open">
+  <meta name="quiztats:color" content="#2563eb">
+  <meta name="quiztats:version" content="1.0.0">
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0 auto; padding: 2rem 1rem; max-width: 48rem; line-height: 1.6; }
+    a { color: inherit; } button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+    section { margin: 2rem 0; }
+  </style>
+</head>
+<body>
+  <!-- Si guardas la guía en una subcarpeta, ajusta este enlace relativo. -->
+  <nav><a href="../index.html">← Quiztats UI</a></nav>
+  <main>
+    <h1>Mi guía de estudio</h1>
+    <section><h2>Notas</h2><p>Agrega aquí tu contenido.</p></section>
+    <section><h2>Ejercicio</h2><p>¿Qué aprendiste hoy?</p><button id="solution">Ver sugerencia</button><p id="answer" hidden>Explica el tema con tus propias palabras y un ejemplo.</p></section>
+  </main>
+  <script>
+    // Opcional: almacenamiento con un identificador exclusivo para esta guía.
+    // const KEY = 'quiztats-guide:mi-guia:v1:progress';
+    const button = document.getElementById('solution');
+    const answer = document.getElementById('answer');
+    button.addEventListener('click', () => {
+      answer.hidden = !answer.hidden;
+      button.textContent = answer.hidden ? 'Ver sugerencia' : 'Ocultar sugerencia';
+    });
+  </script>
+</body>
+</html>

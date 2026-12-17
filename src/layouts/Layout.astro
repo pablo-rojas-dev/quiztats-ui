@@ -1,0 +1,41 @@
+---
+import '@/styles/global.css';
+import { sitePath } from '@/lib/catalog';
+const { title = 'Quiztats UI', active = 'catalog' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Biblioteca personal de guías de estudio independientes." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={sitePath(base,'favicon.svg')} type="image/svg+xml" />
+    <title>{title}</title>
+    <script is:inline define:vars={{ base }}>
+      (()=>{const key=`quiztats-ui:v1:${base.replace(/\/$/,'')||'/'}:theme`;let theme='light';try{theme=localStorage.getItem(key)||'light'}catch{};document.documentElement.classList.toggle('dark',theme==='dark');})();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-3">Saltar al contenido</a>
+    <header class="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
+      <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href={sitePath(base)} class="flex shrink-0 items-center gap-2 font-semibold tracking-tight" aria-label="Quiztats UI, inicio">
+          <span class="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><span class="text-xl font-bold" aria-hidden="true">Q</span></span><span>Quiztats <span class="text-muted-foreground">UI</span></span>
+        </a>
+        <nav aria-label="Navegación principal" class="flex items-center gap-1 sm:gap-2">
+          <a href={sitePath(base)} aria-current={active==='catalog'?'page':undefined} class:list={['rounded-md px-2 py-2 text-sm sm:px-3',active==='catalog'?'bg-secondary font-medium':'text-muted-foreground hover:bg-accent']}>Catálogo</a>
+          <a href={sitePath(base,'help/')} aria-current={active==='help'?'page':undefined} class:list={['rounded-md px-2 py-2 text-sm sm:px-3',active==='help'?'bg-secondary font-medium':'text-muted-foreground hover:bg-accent']}>Help</a>
+          <button id="theme" data-base={base} type="button" class="grid size-9 place-items-center rounded-md border" aria-label="Cambiar tema"><svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg><svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12"><slot/></main>
+    <footer class="border-t"><div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:px-6"><span>Quiztats UI · Biblioteca personal</span><span>Sin cuentas ni servidor de aplicación.</span></div></footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#theme');
+      if(button){const key=`quiztats-ui:v1:${(button.dataset.base||'/').replace(/\/$/,'')||'/'}:theme`;const apply=()=>{const dark=document.documentElement.classList.contains('dark');button.setAttribute('aria-label',dark?'Activar tema claro':'Activar tema oscuro');button.title=button.getAttribute('aria-label')||'';};apply();button.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');try{localStorage.setItem(key,dark?'dark':'light')}catch{};apply();});}
+    </script>
+  </body>
+</html>

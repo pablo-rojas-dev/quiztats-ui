@@ -1,0 +1,38 @@
+{
+  "name": "quiztats-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "catalog": "python3 scripts/prepare_catalog.py",
+    "predev": "npm run catalog",
+    "dev": "astro dev",
+    "prebuild": "npm run catalog",
+    "build": "astro build",
+    "preview": "astro preview",
+    "precheck": "npm run catalog",
+    "check": "astro check",
+    "test": "python3 -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "astro": "^5.13.0",
+    "@astrojs/react": "^4.3.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.0",
+    "lucide-react": "^0.468.0",
+    "tw-animate-css": "^1.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "~5.8.3"
+  }
+}

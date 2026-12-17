@@ -1,0 +1,14 @@
+Genera una guía de estudio HTML autónoma para Quiztats UI sobre [TEMA].
+Objetivos: [OBJETIVOS]. Contenido y formato deseado: [REQUISITOS].
+Entrega un archivo HTML completo, codificado en UTF-8, con CSS y JavaScript embebidos y diseño responsive. No requieras un backend, autenticación ni bibliotecas remotas para funcionar. Puedes diseñar libremente la interfaz: Quiztats UI solo indexa los metadatos y enlaza el archivo directamente.
+Incluye en <head>:
+- <title> con el nombre de la guía.
+- <meta name="description" content="Descripción breve">
+- <meta name="quiztats:icon" content="book-open">
+- <meta name="quiztats:color" content="#2563eb">
+- <meta name="quiztats:version" content="1.0.0">
+Opcional: quiztats:title para reemplazar el título del catálogo y quiztats:updated con una fecha real YYYY-MM-DD. No inventes fechas.
+Iconos válidos: book-open, database, cloud, code, terminal, graduation-cap, languages, flask-conical, layers, shield, network, leaf, clipboard-list, file-text, calculator, brain, server, globe, refresh-cw, cpu. También se permite una ruta relativa a un SVG local dentro de guides/.
+Si agregas navegación de retorno al catálogo, usa ../index.html (para archivos directamente en guides/). No uses rutas que empiecen con /, pues el sitio puede estar bajo /quiztats-ui/.
+Si guardas progreso en localStorage, utiliza claves únicas con el prefijo quiztats-guide:[slug-de-la-guía]:v1: y no uses localStorage.clear(). Evita almacenar secretos o información personal. No uses claves quiztats-ui: reservadas al catálogo.
+No incluyas datos privados ni materiales que no se puedan publicar. No agregues telemetría. La guía se publicará como un HTML independiente, sin inyectar CSS o JavaScript del catálogo.
